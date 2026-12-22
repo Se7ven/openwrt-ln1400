@@ -35,7 +35,8 @@ power rails, calibration, PCIe link training, or radio firmware.
 ./scripts/build.sh --workdir /tmp/ln1400-build --allow-experimental --jobs 8
 ```
 
-The build updates feeds, downloads sources, runs OpenWrt make, and collects
+The build updates the required `packages` and `luci` feeds, installs only the
+packages needed by this profile, downloads sources, runs OpenWrt make, and collects
 images plus `.config`, commit ID, timestamp and SHA256 metadata. The output
 is intentionally marked `experimental-not-validated-for-flashing`.
 

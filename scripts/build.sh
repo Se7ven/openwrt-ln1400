@@ -48,8 +48,14 @@ SERIES="$BUILDER_ROOT/patches/mainline/series"
 # device symbol visible to Kconfig in both check-only and real builds.
 "$BUILDER_ROOT/scripts/apply-patches.sh" --tree "$TREE" --series "$SERIES"
 if [ "$SKIP_FEEDS" -eq 0 ]; then
-	log "updating and installing OpenWrt feeds"
-	(cd "$TREE" && ./scripts/feeds update -a && ./scripts/feeds install -a)
+	log "updating and installing required OpenWrt feeds"
+	# Install only packages needed by this profile. Installing every feed
+	# pulls unrelated Qt/video packages and can produce recursive Kconfig
+	# dependencies on current upstream.
+	(cd "$TREE" && ./scripts/feeds update packages)
+	(cd "$TREE" && ./scripts/feeds update luci)
+	(cd "$TREE" && ./scripts/feeds install -p packages f2fsck mkf2fs)
+	(cd "$TREE" && ./scripts/feeds install -p luci luci luci-ssl)
 fi
 "$BUILDER_ROOT/scripts/gen-config.sh" --tree "$TREE"
 

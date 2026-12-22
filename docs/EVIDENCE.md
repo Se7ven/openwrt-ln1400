@@ -85,7 +85,13 @@ Delivered and tested locally:
 * `kmod-ath12k` and `ath12k-firmware-qcn9274` selected in `.config`;
 * experimental DTS preprocessing and `dtc` compilation against Linux v6.18;
 * `build.sh --check-only --skip-feeds` on a fresh OpenWrt checkout;
-* artifact collection smoke-tested with a synthetic image and metadata.
+* `build.sh --check-only` with required `packages`/`luci` feeds on a fresh
+  OpenWrt checkout (unrelated video/telephony feeds are not installed);
+* a complete local `make -j16 V=s` build, producing the experimental FIT,
+  initramfs FIT, squashfs sysupgrade image and manifest;
+* artifact collection from that real build: initramfs FIT (16,128,612 bytes),
+  sysupgrade image (17,316,130 bytes), manifest, `.config`, release metadata
+  and SHA256 sums;
 
 Not claimed:
 
