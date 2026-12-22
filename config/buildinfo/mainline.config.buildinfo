@@ -1,0 +1,30 @@
+# Experimental LN1400 profile. This is a build scaffold, not a validated image.
+# Target: OpenWrt qualcommbe/ipq95xx (Linux 6.18, aarch64).
+CONFIG_TARGET_ROOTFS_SQUASHFS=y
+# CONFIG_TARGET_ROOTFS_EXT4FS is not set
+# CONFIG_TARGET_ROOTFS_INITRAMFS is not set
+
+# Base system
+CONFIG_PACKAGE_base-files=y
+CONFIG_PACKAGE_busybox=y
+CONFIG_PACKAGE_dropbear=y
+CONFIG_PACKAGE_dnsmasq=y
+CONFIG_PACKAGE_firewall4=y
+CONFIG_PACKAGE_ip-full=y
+CONFIG_PACKAGE_kmod-nft-nat=y
+CONFIG_PACKAGE_kmod-ipt-nf-conntrack=y
+CONFIG_PACKAGE_block-mount=y
+CONFIG_PACKAGE_kmod-fs-ext4=y
+CONFIG_PACKAGE_e2fsprogs=y
+CONFIG_PACKAGE_uboot-envtools=y
+
+# Candidate PCIe ath12k support. The firmware package is intentionally named
+# after the closest upstream platform; QCN9224 compatibility is NOT proven.
+CONFIG_PACKAGE_kmod-ath12k=y
+CONFIG_PACKAGE_ath12k-firmware-qcn9274=y
+
+# Basic web UI; remove these lines for a smaller experimental image.
+CONFIG_PACKAGE_luci=y
+CONFIG_PACKAGE_luci-ssl=y
+CONFIG_PACKAGE_uhttpd=y
+CONFIG_PACKAGE_uhttpd-mod-ubus=y

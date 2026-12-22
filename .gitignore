@@ -1,0 +1,9 @@
+# Local build outputs
+build/
+out/
+artifacts/
+*.config
+.config.*
+config.buildinfo
+__pycache__/
+*.pyc

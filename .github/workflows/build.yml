@@ -1,0 +1,57 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Build the experimental image and upload it as an artifact
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Source and configuration check
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out builder
+        uses: actions/checkout@v4
+
+      - name: Validate source and generate .config
+        run: |
+          ./scripts/build.sh \
+            --workdir "$RUNNER_TEMP/ln1400-check" \
+            --check-only \
+            --skip-feeds
+
+  experimental-build:
+    name: Experimental image build (manual opt-in)
+    if: github.event_name == 'workflow_dispatch' && inputs.build
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Check out builder
+        uses: actions/checkout@v4
+
+      - name: Build experimental OpenWrt image
+        run: |
+          ./scripts/build.sh \
+            --workdir "$RUNNER_TEMP/ln1400-build" \
+            --allow-experimental \
+            --jobs 4 \
+            --stamp "${GITHUB_SHA:0:12}"
+
+      - name: Upload experimental artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ln1400-experimental-${{ github.sha }}
+          path: ${{ runner.temp }}/ln1400-build/out/
+          if-no-files-found: error
+          retention-days: 14

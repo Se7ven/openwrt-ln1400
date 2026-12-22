@@ -1,0 +1,88 @@
+diff --git a/target/linux/qualcommbe/dts/ipq9574-linksys-ln1400-experimental.dts b/target/linux/qualcommbe/dts/ipq9574-linksys-ln1400-experimental.dts
+new file mode 100644
+--- /dev/null
++++ b/target/linux/qualcommbe/dts/ipq9574-linksys-ln1400-experimental.dts
+@@ -0,0 +1,83 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * EXPERIMENTAL LN1400 build-probe DTS -- DO NOT FLASH.
++ *
++ * The PCIe2/QCN9224 starting point is derived from the official LN14 GPL
++ * kernel patch (002_OAKSP1_dts.patch and 000_bsp_spf12_2_csu1_1.patch),
++ * where wifi6 is associated with qcn9224_pcie2. The mainline kernel has a
++ * different driver model; this file is for compile testing only. The SoC
++ * CNSS2 radio, Ethernet, LEDs, calibration data and image layout still need
++ * a hardware-specific port.
++ */
++/dts-v1/;
++
++#include "ipq9574-rdp-common.dtsi"
++#include <dt-bindings/gpio/gpio.h>
++
++/ {
++	model = "Linksys LN1400 (experimental build probe)";
++	compatible = "linksys,ln1400", "qcom,ipq9574";
++
++	aliases {
++		serial0 = &blsp1_uart2;
++	};
++
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
++};
++
++&blsp1_uart2 {
++	status = "okay";
++};
++
++&pcie2_phy {
++	status = "okay";
++};
++
++&pcie2 {
++	pinctrl-0 = <&pcie2_default>;
++	pinctrl-names = "default";
++	perst-gpios = <&tlmm 29 GPIO_ACTIVE_LOW>;
++	wake-gpios = <&tlmm 30 GPIO_ACTIVE_LOW>;
++	status = "okay";
++
++	pcie@0 {
++		device_type = "pci";
++		reg = <0x0 0x0 0x0 0x0 0x0>;
++		#address-cells = <3>;
++		#size-cells = <2>;
++		ranges;
++
++		wifi@0 {
++			compatible = "pci17cb,1109";
++			reg = <0x0 0x0 0x0 0x0 0x0>;
++		};
++	};
++};
++
++&tlmm {
++	pcie2_default: pcie2-default-state {
++		clkreq-n-pins {
++			pins = "gpio28";
++			function = "pcie2_clk";
++			drive-strength = <6>;
++			bias-pull-up;
++		};
++
++		perst-n-pins {
++			pins = "gpio29";
++			function = "gpio";
++			drive-strength = <8>;
++			bias-pull-down;
++			output-low;
++		};
++
++		wake-n-pins {
++			pins = "gpio30";
++			function = "pcie2_wake";
++			drive-strength = <6>;
++			bias-pull-up;
++		};
++	};
++};

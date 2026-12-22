@@ -1,0 +1,4 @@
+# Strict series for the pinned OpenWrt qualcommbe/ipq95xx tree.
+# Each patch must apply with git apply --check; no fuzzy fallback is permitted.
+apply 0001-add-ln1400-experimental-dts.patch
+apply 0002-add-ln1400-experimental-image.patch
