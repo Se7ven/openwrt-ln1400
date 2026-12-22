@@ -23,6 +23,14 @@ jobs:
       - name: Check out builder
         uses: actions/checkout@v4
 
+      - name: Install OpenWrt build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential bc bison flex gawk git curl ca-certificates \
+            libssl-dev libncurses-dev libelf-dev zlib1g-dev \
+            python3 unzip file patch rsync
+
       - name: Validate source and generate .config
         run: |
           ./scripts/build.sh \
@@ -39,6 +47,14 @@ jobs:
     steps:
       - name: Check out builder
         uses: actions/checkout@v4
+
+      - name: Install OpenWrt build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential bc bison flex gawk git curl ca-certificates \
+            libssl-dev libncurses-dev libelf-dev zlib1g-dev \
+            python3 unzip file patch rsync
 
       - name: Build experimental OpenWrt image
         run: |
