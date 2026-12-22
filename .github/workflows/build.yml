@@ -35,8 +35,7 @@ jobs:
         run: |
           ./scripts/build.sh \
             --workdir "$RUNNER_TEMP/ln1400-check" \
-            --check-only \
-            --skip-feeds
+            --check-only
 
   experimental-build:
     name: Experimental image build (manual opt-in)
