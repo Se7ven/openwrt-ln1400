@@ -92,6 +92,15 @@ Delivered and tested locally:
 * artifact collection from that real build: initramfs FIT (16,128,612 bytes),
   sysupgrade image (17,316,130 bytes), manifest, `.config`, release metadata
   and SHA256 sums;
+* a complete end-to-end `build.sh` run on the larger `/home` filesystem:
+  fetch → strict patches → required feeds → config → download → full `make`
+  → automatic artifact collection. The resulting initramfs FIT was
+  16,549,372 bytes, the sysupgrade tar was 17,776,930 bytes and the manifest
+  was 5,306 bytes. Every entry in `SHA256SUMS` passed verification.
+
+An earlier rerun on `/tmp` was terminated because that tmpfs was full; this was
+a disk-capacity failure, not a source compilation error. The successful
+end-to-end rerun used `/home/se7ven/Downloads/linksys/.build/ln1400-minimal`.
 
 Not claimed:
 
